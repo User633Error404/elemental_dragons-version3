@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "elemental_dragons:item/fire_dragonsteel_shovel"
+  }
+}
