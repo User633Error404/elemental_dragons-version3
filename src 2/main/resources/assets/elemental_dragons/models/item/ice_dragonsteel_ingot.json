@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "elemental_dragons:item/ice_dragonsteel_ingot"
-  }
-}
