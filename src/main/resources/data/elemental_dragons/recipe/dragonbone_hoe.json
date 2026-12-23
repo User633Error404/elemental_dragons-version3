@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "elemental_dragons:dragon_bone"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "BB",
+    " S",
+    " S"
+  ],
+  "result": {
+    "id": "elemental_dragons:dragonbone_hoe",
+    "count": 1
+  }
+}

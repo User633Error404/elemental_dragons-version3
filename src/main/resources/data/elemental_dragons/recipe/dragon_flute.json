@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "elemental_dragons:dragon_bone"
+    },
+    {
+      "item": "elemental_dragons:dragon_bone"
+    },
+    [
+      {
+        "item": "elemental_dragons:fire_dragon_blood"
+      },
+      {
+        "item": "elemental_dragons:ice_dragon_blood"
+      },
+      {
+        "item": "elemental_dragons:lightning_dragon_blood"
+      }
+    ]
+  ],
+  "result": {
+    "id": "elemental_dragons:dragon_flute",
+    "count": 1
+  }
+}

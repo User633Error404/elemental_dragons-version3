@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": [
+      {
+        "item": "elemental_dragons:fire_dragon_scale"
+      },
+      {
+        "item": "elemental_dragons:ice_dragon_scale"
+      },
+      {
+        "item": "elemental_dragons:lightning_dragon_scale"
+      }
+    ],
+    "B": {
+      "item": "elemental_dragons:dragon_bone"
+    }
+  },
+  "pattern": [
+    " S ",
+    " B ",
+    " B "
+  ],
+  "result": {
+    "id": "elemental_dragons:dragon_staff",
+    "count": 1
+  }
+}

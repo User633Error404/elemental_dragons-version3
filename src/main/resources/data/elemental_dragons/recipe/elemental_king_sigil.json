@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "elemental_dragons:fire_king_heart"
+    },
+    {
+      "item": "elemental_dragons:water_king_heart"
+    },
+    {
+      "item": "elemental_dragons:lightning_dragon_blood"
+    },
+    {
+      "item": "elemental_dragons:lightning_dragon_blood"
+    },
+    {
+      "item": "elemental_dragons:lightning_dragon_blood"
+    },
+    {
+      "item": "elemental_dragons:lightning_dragon_blood"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "elemental_dragons:lightning_dragonsteel_ingot"
+    },
+    {
+      "item": "elemental_dragons:lightning_dragonsteel_ingot"
+    }
+  ],
+  "result": {
+    "id": "elemental_dragons:elemental_king_sigil",
+    "count": 1
+  }
+}

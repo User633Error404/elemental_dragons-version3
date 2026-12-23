@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "elemental_dragons:lightning_dragon_blood"
+    },
+    {
+      "item": "elemental_dragons:lightning_dragon_scale"
+    }
+  ],
+  "result": {
+    "id": "elemental_dragons:lightning_dragonsteel_ingot",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "elemental_dragons:ice_dragon_blood"
+    },
+    "I": {
+      "item": "elemental_dragons:ice_dragonsteel_ingot"
+    },
+    "N": {
+      "item": "minecraft:heart_of_the_sea"
+    }
+  },
+  "pattern": [
+    "BIB",
+    "INI",
+    "BIB"
+  ],
+  "result": {
+    "id": "elemental_dragons:water_king_sigil",
+    "count": 1
+  }
+}

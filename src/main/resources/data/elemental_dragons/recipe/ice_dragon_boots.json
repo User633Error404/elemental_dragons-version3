@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "item": "elemental_dragons:ice_dragon_skin"
+    },
+    "C": {
+      "item": "elemental_dragons:ice_dragon_scale"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "S S"
+  ],
+  "result": {
+    "id": "elemental_dragons:ice_dragon_boots",
+    "count": 1
+  }
+}

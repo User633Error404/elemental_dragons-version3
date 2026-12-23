@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "elemental_dragons:block/lightning_dragon_egg_0"
+    },
+    "stage=1": {
+      "model": "elemental_dragons:block/lightning_dragon_egg_1"
+    },
+    "stage=2": {
+      "model": "elemental_dragons:block/lightning_dragon_egg_2"
+    },
+    "stage=3": {
+      "model": "elemental_dragons:block/lightning_dragon_egg_3"
+    },
+    "stage=4": {
+      "model": "elemental_dragons:block/lightning_dragon_egg_4"
+    }
+  }
+}

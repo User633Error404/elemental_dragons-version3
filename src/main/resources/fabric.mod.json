@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "elemental_dragons",
+  "version": "${version}",
+  "name": "Dragones Elementales",
+  "description": "Dragones de fuego, hielo y electricidad: huevos que eclosionan, crías que crecen, doma, monturas con vuelo libre, armas y herramientas de acero de dragón, armaduras de piel y cinemática con título.",
+  "authors": ["Tú"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.elementaldragons.ElementalDragons"],
+    "client": ["com.elementaldragons.client.ElementalDragonsClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "geckolib": "*"
+  }
+}

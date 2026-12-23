@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "item": "elemental_dragons:fire_dragon_skin"
+    },
+    "C": {
+      "item": "elemental_dragons:fire_dragon_scale"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SCS"
+  ],
+  "result": {
+    "id": "elemental_dragons:fire_dragon_helmet",
+    "count": 1
+  }
+}
