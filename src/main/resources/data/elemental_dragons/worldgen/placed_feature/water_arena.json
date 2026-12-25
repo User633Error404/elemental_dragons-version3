@@ -1,0 +1,12 @@
+{
+  "feature": "elemental_dragons:water_arena",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 100
+    },
+    {
+      "type": "minecraft:in_square"
+    }
+  ]
+}

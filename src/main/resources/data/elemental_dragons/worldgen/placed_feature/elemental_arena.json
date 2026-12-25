@@ -1,0 +1,12 @@
+{
+  "feature": "elemental_dragons:elemental_arena",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 130
+    },
+    {
+      "type": "minecraft:in_square"
+    }
+  ]
+}

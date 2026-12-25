@@ -24,6 +24,7 @@ public class ElementalDragons implements ModInitializer {
         ModBlocks.register();
         ModItems.register();
         ModEntities.register();
+        ModWorldgen.register();
         ArmorSets.register();
 
         // Teclas del jinete: subir / bajar / aliento

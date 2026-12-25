@@ -5,23 +5,34 @@ ningún recurso de otros mods): huevos que eclosionan, crías que crecen en 4 et
 vuelo libre, aliento controlable, armas y herramientas, y armaduras de piel.
 
 ## Compilar
-JDK 21 + Gradle 8.8 (`gradle build`) o con GitHub Actions. El jar queda en `build/libs/elemental_dragons-0.3.1.jar`
+JDK 21 + Gradle 8.8 (`gradle build`) o con GitHub Actions. El jar queda en `build/libs/elemental_dragons-0.4.0.jar`
 (el que **no** termina en `-sources`).
 
 ## Instalar
 Carpeta `mods` de Fabric 1.21.1: **Fabric API** + **GeckoLib 4.7.x** + este jar.
 
 ## Reyes dragón (jefes)
-Tres jefes gigantes con **cinemática de presentación**, barra de vida y 3 fases de combate. No se pueden domar.
+Tres jefes gigantes (2,6 veces el tamaño de un adulto) con barra de vida, cielo oscurecido durante el combate,
+**cinemática de despertar** y su propio campo de batalla. Duermen en su arena hasta que alguien se acerca.
+No se pueden domar ni montar. Son inmunes a fuego, hielo, rayos y explosiones.
 
-| Rey | Se invoca con | Habilidades |
-|---|---|---|
-| **Pyrorax, Rey del Fuego** | Sello del Rey del Fuego: 4 sangre + 4 lingotes de acero de dragón de fuego + estrella del Nether (`BIB/INI/BIB`) | Aliento de fuego potenciado, lluvia de meteoritos que explotan |
-| **Talassor, Rey del Agua** | Sello del Rey del Agua: 4 sangre + 4 lingotes de acero de dragón de hielo + corazón del mar | Chorro de agua, ola que empuja y daña, tormenta de rayos, remolino que arrastra |
-| **Arcanus, Rey Elemental** | Sello del Rey Elemental (sin forma): corazón del Rey del Fuego + corazón del Rey del Agua + 4 sangre de rayo + estrella del Nether + 2 lingotes de acero de dragón de rayo | Cambia de elemento cada 14 s: meteoritos, ventisca o tormenta de rayos |
+**Combaten en tierra.** Solo alzan el vuelo cuando pierden el 25 %, 50 % y 75 % de su vida: suben, lanzan su
+aliento especial y descienden con un aterrizaje devastador.
 
-Usa el sello con clic derecho sobre un bloque **al aire libre** (no funciona en pacífico). Cada rey suelta su **corazón**,
-pieles, escamas, huesos, sangre y huevos. Son inmunes a fuego, hielo, rayos y explosiones.
+| Rey | Campo de batalla | Estilo | Habilidades | Aliento aéreo |
+|---|---|---|---|---|
+| **Pyrorax, Rey del Fuego** | Caldera volcánica en desiertos y mesas | Berserker: siempre encima de ti | Embestida ígnea, pisotón volcánico con erupciones, barrido de cola, meteoritos | Infierno: barrido ancho que prende el suelo |
+| **Talassor, Rey del Agua** | Santuario de prismarina sobre mar profundo | Controlador: mantiene la distancia | Géiseres, marejada, prisión de burbujas, tormenta de rayos, remolino | Torrente giratorio como un faro |
+| **Arcanus, Rey Elemental** | Coliseo de los tres elementos en cumbres | Mago-guerrero: cambia de estilo con el elemento | Embestida ígnea (de Pyrorax), géiseres (de Talassor), rayos en cadena, ventisca, nova | Aliento primordial: fuego, hielo y rayo seguidos |
+
+**Encontrarlos:** las arenas se generan solas y son raras. Para probar, ponte en el lugar y usa
+`/place feature elemental_dragons:fire_arena` (o `water_arena`, `elemental_arena`; la de agua solo funciona sobre mar profundo).
+También se pueden invocar con un **Sello** (clic derecho sobre un bloque al aire libre; no funciona en pacífico):
+- Fuego: 4 sangre + 4 lingotes de acero de dragón de fuego + estrella del Nether (`BIB/INI/BIB`).
+- Agua: 4 sangre + 4 lingotes de acero de dragón de hielo + corazón del mar.
+- Elemental (sin forma): corazón del Rey del Fuego + corazón del Rey del Agua + 4 sangre de rayo + estrella del Nether + 2 lingotes de acero de dragón de rayo.
+
+Cada rey suelta su **corazón**, pieles, escamas, huesos, sangre y huevos.
 
 ## Cómo jugar
 ### Conseguir un dragón

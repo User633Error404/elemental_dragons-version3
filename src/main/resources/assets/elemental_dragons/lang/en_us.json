@@ -94,5 +94,8 @@
   "message.elemental_dragons.king_element.lightning": "The king takes the power of LIGHTNING",
   "message.elemental_dragons.king_needs_sky": "The sigil only works in the open air",
   "message.elemental_dragons.king_peaceful": "Kings cannot awaken on peaceful difficulty",
-  "message.elemental_dragons.king_exists": "A dragon king is already nearby"
+  "message.elemental_dragons.king_exists": "A dragon king is already nearby",
+  "message.elemental_dragons.king_air.1": "The king takes to the sky!",
+  "message.elemental_dragons.king_air.2": "The king returns to the skies, even angrier!",
+  "message.elemental_dragons.king_air.3": "FINAL FLIGHT! The king unleashes its last breath"
 }

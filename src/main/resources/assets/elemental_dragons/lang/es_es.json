@@ -94,5 +94,8 @@
   "message.elemental_dragons.king_element.lightning": "El rey adopta el poder del RAYO",
   "message.elemental_dragons.king_needs_sky": "El sello solo funciona al aire libre",
   "message.elemental_dragons.king_peaceful": "Los reyes no pueden despertar en modo pacífico",
-  "message.elemental_dragons.king_exists": "Ya hay un rey dragón cerca"
+  "message.elemental_dragons.king_exists": "Ya hay un rey dragón cerca",
+  "message.elemental_dragons.king_air.1": "¡El rey alza el vuelo!",
+  "message.elemental_dragons.king_air.2": "¡El rey regresa a los cielos, más furioso!",
+  "message.elemental_dragons.king_air.3": "¡ÚLTIMO VUELO! El rey desata su aliento final"
 }

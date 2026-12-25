@@ -47,10 +47,12 @@ public class KingSigilItem extends Item {
 
         KingDragonEntity king = ModEntities.KING_DRAGON.create(sw);
         if (king == null) return ActionResult.FAIL;
-        king.refreshPositionAndAngles(pos.getX() + 0.5, pos.getY() + 10, pos.getZ() + 0.5, sw.random.nextFloat() * 360f, 0f);
+        king.refreshPositionAndAngles(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, sw.random.nextFloat() * 360f, 0f);
         king.setup(kind);
-        king.takeOff();
+        king.setHome(pos);
+        king.setDormant(true);
         sw.spawnEntity(king);
+        king.awaken();
 
         sw.playSound(null, pos, SoundEvents.ENTITY_ENDER_DRAGON_GROWL, SoundCategory.HOSTILE, 8f, 0.7f);
         sw.spawnParticles(ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 50, 1.5, 1.0, 1.5, 0.1);

@@ -115,6 +115,12 @@ public class DragonEntity extends PathAwareEntity implements GeoEntity {
     private static final RawAnimation BREATH = RawAnimation.begin().thenLoop("animation.dragon.breath");
     private static final RawAnimation BITE = RawAnimation.begin().thenPlay("animation.dragon.bite");
     private static final RawAnimation ROAR = RawAnimation.begin().thenPlay("animation.dragon.roar");
+    private static final RawAnimation AWAKEN = RawAnimation.begin().thenPlay("animation.dragon.awaken");
+    private static final RawAnimation SLAM = RawAnimation.begin().thenPlay("animation.dragon.slam");
+    private static final RawAnimation TAILWHIP = RawAnimation.begin().thenPlay("animation.dragon.tailwhip");
+    private static final RawAnimation CHARGE = RawAnimation.begin().thenPlay("animation.dragon.charge");
+    private static final RawAnimation CAST = RawAnimation.begin().thenPlay("animation.dragon.cast");
+    private static final RawAnimation FLY_BREATH = RawAnimation.begin().thenLoop("animation.dragon.fly_breath");
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final Set<UUID> introduced = new HashSet<>();
@@ -339,7 +345,7 @@ public class DragonEntity extends PathAwareEntity implements GeoEntity {
         velocityDirty = true;
     }
 
-    private void tickFlight(ServerWorld sw) {
+    protected void tickFlight(ServerWorld sw) {
         if (flightTimer > 0) flightTimer--;
         boolean wild = !isTamed();
         LivingEntity target = getTarget();
@@ -506,7 +512,7 @@ public class DragonEntity extends PathAwareEntity implements GeoEntity {
         }
 
         // Presentación (solo dragones salvajes adultos)
-        if (!isTamed() && getStage() >= 3 && age % 10 == 0) {
+        if (introducesItself() && !isTamed() && getStage() >= 3 && age % 10 == 0) {
             for (ServerPlayerEntity p : sw.getPlayers(pl -> pl.squaredDistanceTo(this) < 48 * 48 && !pl.isSpectator() && canSee(pl))) {
                 if (introduced.add(p.getUuid())) {
                     ServerPlayNetworking.send(p, new CinematicPayload(getId(), cinematicCode()));
@@ -702,6 +708,9 @@ public class DragonEntity extends PathAwareEntity implements GeoEntity {
     // ---- ganchos para los reyes dragón ----
     protected int cinematicCode() { return getDragonType().ordinal(); }
     protected boolean respectsArmorSet() { return true; }
+    protected boolean introducesItself() { return true; }
+    protected boolean allowsGroundBreath() { return true; }
+    protected boolean wandersFreely() { return true; }
     protected net.minecraft.particle.ParticleEffect breathParticle(DragonType t) { return t.particle; }
 
     // =====================================================================
@@ -799,7 +808,7 @@ public class DragonEntity extends PathAwareEntity implements GeoEntity {
 
         @Override public boolean canStart() {
             LivingEntity t = d.getTarget();
-            if (d.hasPassengers() || d.getStage() < 2 || t == null || !t.isAlive() || d.age < nextAllowed) return false;
+            if (!d.allowsGroundBreath() || d.hasPassengers() || d.getStage() < 2 || t == null || !t.isAlive() || d.age < nextAllowed) return false;
             double dist = d.squaredDistanceTo(t);
             return dist > 25 && dist < 400 && d.canSee(t);
         }
@@ -896,7 +905,7 @@ public class DragonEntity extends PathAwareEntity implements GeoEntity {
         private final DragonEntity d;
         GroundWander(DragonEntity d) { super(d, 1.0); this.d = d; }
         private boolean allowed() {
-            return !d.isFlying() && !d.isSitting() && !d.hasPassengers() && (!d.isTamed() || d.getOrder() == ORDER_WANDER);
+            return d.wandersFreely() && !d.isFlying() && !d.isSitting() && !d.hasPassengers() && (!d.isTamed() || d.getOrder() == ORDER_WANDER);
         }
         @Override public boolean canStart() { return allowed() && super.canStart(); }
         @Override public boolean shouldContinue() { return allowed() && super.shouldContinue(); }
@@ -906,7 +915,7 @@ public class DragonEntity extends PathAwareEntity implements GeoEntity {
         private final DragonEntity d;
         AirWander(DragonEntity d) { super(d, 1.0); this.d = d; }
         private boolean allowed() {
-            return d.isFlying() && !d.wantsLand && !d.hasPassengers() && (!d.isTamed() || d.getOrder() == ORDER_WANDER);
+            return d.wandersFreely() && d.isFlying() && !d.wantsLand && !d.hasPassengers() && (!d.isTamed() || d.getOrder() == ORDER_WANDER);
         }
         @Override public boolean canStart() { return allowed() && super.canStart(); }
         @Override public boolean shouldContinue() { return allowed() && super.shouldContinue(); }
@@ -917,14 +926,19 @@ public class DragonEntity extends PathAwareEntity implements GeoEntity {
     // =====================================================================
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "main", 8, this::mainPredicate));
+        controllers.add(new AnimationController<>(this, "main", 10, this::mainPredicate));
         controllers.add(new AnimationController<>(this, "attack", 0, state -> PlayState.STOP)
                 .triggerableAnim("bite", BITE)
-                .triggerableAnim("roar", ROAR));
+                .triggerableAnim("roar", ROAR)
+                .triggerableAnim("awaken", AWAKEN)
+                .triggerableAnim("slam", SLAM)
+                .triggerableAnim("tailwhip", TAILWHIP)
+                .triggerableAnim("charge", CHARGE)
+                .triggerableAnim("cast", CAST));
     }
 
     private PlayState mainPredicate(AnimationState<DragonEntity> state) {
-        if (isBreathing()) return state.setAndContinue(BREATH);
+        if (isBreathing()) return state.setAndContinue(isFlying() ? FLY_BREATH : BREATH);
         if (isFlying()) {
             boolean cruising = getVelocity().horizontalLength() > 0.55 && getVelocity().y < 0.1;
             return state.setAndContinue(cruising ? GLIDE : FLY);
